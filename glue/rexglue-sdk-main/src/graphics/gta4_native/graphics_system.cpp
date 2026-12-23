@@ -332,8 +332,17 @@ REXCVAR_DEFINE_UINT32(gta4_native_shadow_min_indices, REX_PLATFORM_PS5 ? 300 : 0
 REXCVAR_DEFINE_BOOL(gta4_native_water_occlusion_queries, false, "GTA IV/Graphics/Reflections",
                     "Occlusion queries around scene water draws (diagnostic only: their result "
                     "no longer changes the water reflection)");
+#if REX_PLATFORM_PS4
+// PS4 profile: the recorder spends a measurable share of its hot loop walking
+// future command pointers solely to issue prefetches. Keep the path available
+// as a runtime CVar, but default it off on PS4 so the first-touch path can be
+// measured without that pointer-chasing overhead. Other platforms retain it.
+REXCVAR_DEFINE_BOOL(gta4_native_recorder_prefetch, false, "GTA IV/Graphics/Native Renderer",
+                    "Prefetch the commands the recorder reaches next (and their state objects)");
+#else
 REXCVAR_DEFINE_BOOL(gta4_native_recorder_prefetch, true, "GTA IV/Graphics/Native Renderer",
                     "Prefetch the commands the recorder reaches next (and their state objects)");
+#endif
 REXCVAR_DEFINE_BOOL(gta4_native_gpu_breadcrumbs, false, "GTA IV/Diagnostics",
                     "Mark each rendering scope's completion on the GPU and log the scope a "
                     "hung (driver-skipped) frame stopped in");
